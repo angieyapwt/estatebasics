@@ -1,29 +1,55 @@
-import {pickLink} from './core.js';
+import {pickLink,connectionStyle,CONNECTION_ICONS,clamp,wrap} from './core.js';
 export class TourViewer {
-  constructor(container,property,assetUrl,{scene,editing=false,onScene=()=>{},onPoint=()=>{},onMiss=()=>{},onError=()=>{}}={}) {
+  constructor(container,property,assetUrl,{scene,editing=false,onScene=()=>{},onPoint=()=>{},onMiss=()=>{},onError=()=>{},onConnectionSelect=()=>{},onConnectionMove=()=>{}}={}) {
     if(typeof container==='string')container=document.getElementById(container);
-    this.property=property;this.container=container;this.editing=editing;this.onScene=onScene;this.onPoint=onPoint;this.onMiss=onMiss;this.urls=assetUrl;this.placing=false;this.loading=true;this.scene=scene||property.firstScene;
-    const scenes={};for(const s of property.scenes)scenes[s.id]=this.config(s);
+    Object.assign(this,{property,container,editing,onScene,onPoint,onMiss,onConnectionSelect,onConnectionMove});
+    this.urls=assetUrl;this.placing=false;this.loading=true;this.scene=scene||property.firstScene;this.selection=null;this.markerDrag=null;
+    this.abort=new AbortController();const scenes={};for(const s of property.scenes)scenes[s.id]=this.config(s);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.viewer=pannellum.viewer(container,{default:{firstScene:this.scene,autoLoad:true,showControls:false,showFullscreenCtrl:false,showZoomCtrl:false,sceneFadeDuration:reduced?0:property.fade,escapeHTML:true,mouseZoom:true,keyboardZoom:true,friction:0.2},scenes});
-    this.viewer.on('scenechange',id=>{this.scene=id;this.loading=true;this.applyFilter();this.onScene(id);});
+    this.viewer.on('scenechange',id=>{const previous=this.current();if(previous)this.container.querySelectorAll('.pnlm-fade-img').forEach(n=>n.style.filter=`brightness(${previous.brightness}%) contrast(${previous.contrast}%)`);this.scene=id;this.selection=null;this.loading=true;this.applyFilter();this.onScene(id);});
     this.viewer.on('load',()=>{this.loading=false;this.applyFilter();});
     this.viewer.on('error',message=>{this.loading=false;onError(message);});
-    this.down=null;this.maxMove=0;this.multitouch=false;this.abort=new AbortController();const options={capture:true,signal:this.abort.signal};
+    this.down=null;this.maxMove=0;this.multitouch=false;const options={capture:true,signal:this.abort.signal};
     container.addEventListener('pointerdown',e=>{if(e.button!==0 || e.target.closest('button,.pnlm-hotspot-base,.pnlm-controls'))return;if(!e.isPrimary){this.multitouch=true;return;}this.multitouch=false;this.down={x:e.clientX,y:e.clientY,time:performance.now(),id:e.pointerId};this.maxMove=0;},options);
     container.addEventListener('pointermove',e=>{if(this.down&&e.pointerId===this.down.id)this.maxMove=Math.max(this.maxMove,Math.hypot(e.clientX-this.down.x,e.clientY-this.down.y));},options);
     container.addEventListener('pointercancel',()=>{this.down=null;},options);
-    container.addEventListener('pointerup',e=>{const d=this.down;if(!d||d.id!==e.pointerId)return;this.down=null;if(this.multitouch||Math.max(this.maxMove,Math.hypot(e.clientX-d.x,e.clientY-d.y))>8||performance.now()-d.time>650||this.loading||e.target.closest('button,.pnlm-hotspot-base,.pnlm-controls'))return;const [pitch,yaw]=this.viewer.mouseEventToCoords(e);if(this.placing){this.onPoint({pitch,yaw});return;}const source=this.current();const link=pickLink(source.links,{pitch,yaw},this.property.radius);if(link)this.go(link.target);else this.onMiss();},options);
+    container.addEventListener('pointerup',e=>{const d=this.down;if(!d||d.id!==e.pointerId)return;this.down=null;if(this.multitouch||Math.max(this.maxMove,Math.hypot(e.clientX-d.x,e.clientY-d.y))>8||performance.now()-d.time>650||this.loading||e.target.closest('button,.pnlm-hotspot-base,.pnlm-controls'))return;const point=this.coords(e);if(this.placing){this.onPoint(point);return;}const link=pickLink(this.current().links,point,this.property.radius);if(link)this.go(link.target);else this.onMiss();},options);
   }
-  config(s) {
-    return {type:'equirectangular',panorama:this.urls(s.asset),yaw:s.yaw,pitch:s.pitch,hfov:s.hfov,minHfov:30,maxHfov:120,horizonRoll:s.roll,horizonPitch:s.horizonPitch,hotSpots:(this.editing||this.property.showMarkers)?s.links.map((l,i)=>({id:`link-${i}`,pitch:l.pitch,yaw:l.yaw,type:'info',cssClass:'doorway',createTooltipFunc:node=>{node.textContent='↑';node.setAttribute('role','button');node.setAttribute('tabindex','0');const name=this.property.scenes.find(x=>x.id===l.target)?.name||'Next room';node.setAttribute('aria-label',`Go to ${name}`);const label=document.createElement('span');label.className='doorway-label';label.textContent=name;node.append(label);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.go(l.target);}});},clickHandlerFunc:()=>this.go(l.target)})):[]};
+  coords(e){const rect=this.container.getBoundingClientRect();const [pitch,yaw]=this.viewer.mouseEventToCoords({clientX:clamp(e.clientX,rect.left,rect.right),clientY:clamp(e.clientY,rect.top,rect.bottom)});return {pitch:clamp(pitch,-89,89),yaw:wrap(yaw)};}
+  config(s){return {type:'equirectangular',panorama:this.urls(s.asset),yaw:s.yaw,pitch:s.pitch,hfov:s.hfov,minHfov:30,maxHfov:120,horizonRoll:s.roll,horizonPitch:s.horizonPitch,hotSpots:this.hotspots(s)};}
+  hotspots(s){return (this.editing||this.property.showMarkers)?s.links.map((link,index)=>({id:`link-${index}`,pitch:link.pitch,yaw:link.yaw,type:'info',cssClass:'doorway',createTooltipFunc:node=>this.makeMarker(node,link,index),clickHandlerFunc:()=>{if(!this.editing)this.go(link.target);}})):[];}
+  makeMarker(node,link,index){
+    const style=connectionStyle(link);const name=this.property.scenes.find(x=>x.id===link.target)?.name||'Next room';
+    node.dataset.linkIndex=index;node.dataset.surface=style.surface;node.classList.toggle('editable-marker',this.editing);node.classList.toggle('selected-marker',this.selection===index);
+    node.style.setProperty('--marker-size',style.size+'px');node.style.setProperty('--marker-rotation',style.rotation+'deg');node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',this.editing?`Edit connection to ${name}`:`Go to ${name}`);
+    const face=document.createElement('span');face.className='doorway-face';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',CONNECTION_ICONS[style.icon].path);svg.append(path);face.append(svg);
+    const label=document.createElement('span');label.className='doorway-label';label.textContent=name;node.append(face,label);
+    if(this.editing)node.title='Drag this marker to move it. Select it to change its icon, wall/floor style, size or rotation. Arrow keys move it; Shift + arrow moves faster.';
+    node.addEventListener('keydown',e=>{
+      if(this.editing&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();const step=e.shiftKey?5:1;this.select(index);this.moveConnection(index,{yaw:wrap(link.yaw+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0)),pitch:clamp(link.pitch+(e.key==='ArrowUp'?step:e.key==='ArrowDown'?-step:0),-89,89)},true);}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(this.editing)this.select(index);else this.go(link.target);}
+      else if(e.key==='Escape'&&this.markerDrag){e.preventDefault();this.finishDrag(true);}
+    });
+    if(!this.editing)return;
+    node.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();this.select(index);},true);
+    node.addEventListener('mousedown',e=>e.stopPropagation());node.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+    node.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||this.loading)return;e.preventDefault();e.stopPropagation();this.down=null;node.focus({preventScroll:true});this.select(index);this.markerDrag={node,index,pointerId:e.pointerId,origin:{pitch:link.pitch,yaw:link.yaw},start:{x:e.clientX,y:e.clientY},moved:false};node.setPointerCapture(e.pointerId);node.classList.add('dragging-marker');this.viewer.stopMovement();});
+    node.addEventListener('pointermove',e=>{const d=this.markerDrag;if(!d||d.node!==node||d.pointerId!==e.pointerId)return;e.preventDefault();e.stopPropagation();if(Math.hypot(e.clientX-d.start.x,e.clientY-d.start.y)>3)d.moved=true;if(d.moved)this.moveConnection(index,this.coords(e),false);});
+    node.addEventListener('pointerup',e=>{if(!this.markerDrag||this.markerDrag.pointerId!==e.pointerId)return;e.preventDefault();e.stopPropagation();this.finishDrag(false);});
+    node.addEventListener('pointercancel',()=>this.finishDrag(true));
+    node.addEventListener('lostpointercapture',()=>{if(this.markerDrag?.node===node)this.finishDrag(true);});
   }
+  select(index){this.selection=index;this.container.querySelectorAll('.doorway').forEach(n=>n.classList.toggle('selected-marker',Number(n.dataset.linkIndex)===index));this.onConnectionSelect(index);}
+  moveConnection(index,point,finished=false){const link=this.current().links[index];if(!link)return;link.pitch=clamp(point.pitch,-89,89);link.yaw=wrap(point.yaw);const hotspot=this.viewer.getConfig().hotSpots?.find(h=>h.id===`link-${index}`);if(hotspot){hotspot.pitch=link.pitch;hotspot.yaw=link.yaw;this.viewer.setYaw(this.viewer.getYaw(),false);}this.onConnectionMove(index,{pitch:link.pitch,yaw:link.yaw},finished);}
+  finishDrag(cancelled){const d=this.markerDrag;if(!d)return;this.markerDrag=null;d.node.classList.remove('dragging-marker');if(d.node.hasPointerCapture(d.pointerId))d.node.releasePointerCapture(d.pointerId);if(cancelled)this.moveConnection(d.index,d.origin,true);else if(d.moved){const l=this.current().links[d.index];this.onConnectionMove(d.index,{pitch:l.pitch,yaw:l.yaw},true);}}
+  refreshConnections(){this.finishDrag(false);for(const hotspot of [...(this.viewer.getConfig().hotSpots||[])])this.viewer.removeHotSpot(hotspot.id,this.scene);for(const hotspot of this.hotspots(this.current()))this.viewer.addHotSpot(hotspot,this.scene);}
   current(){return this.property.scenes.find(s=>s.id===this.scene);}
-  go(id){if(this.loading||this.placing||id===this.scene)return;const s=this.property.scenes.find(x=>x.id===id);if(s){this.loading=true;this.viewer.loadScene(id,s.pitch,s.yaw,s.hfov);}}
+  go(id){if(this.loading||this.placing||this.markerDrag||id===this.scene)return;const s=this.property.scenes.find(x=>x.id===id);if(s){this.loading=true;this.viewer.loadScene(id,s.pitch,s.yaw,s.hfov);}}
   reset(){const s=this.current();this.viewer.lookAt(s.pitch,s.yaw,s.hfov,400);}
-  applyFilter(){const s=this.current();if(!s)return;this.container.querySelectorAll('.pnlm-render-container').forEach(node=>node.style.filter=`brightness(${s.brightness}%) contrast(${s.contrast}%)`);}
+  applyFilter(){const s=this.current();if(!s)return;this.container.querySelectorAll('.pnlm-render-container canvas').forEach(node=>node.style.filter=`brightness(${s.brightness}%) contrast(${s.contrast}%)`);}
   getView(){return {yaw:this.viewer.getYaw(),pitch:this.viewer.getPitch(),hfov:this.viewer.getHfov()};}
   adjust(){const s=this.current();this.viewer.setHorizonRoll(s.roll);this.viewer.setHorizonPitch(s.horizonPitch);this.applyFilter();}
   fullscreen(){this.viewer.toggleFullscreen();}
-  destroy(){this.abort.abort();this.viewer.destroy();}
+  destroy(){this.finishDrag(false);this.abort.abort();this.viewer.destroy();}
 }

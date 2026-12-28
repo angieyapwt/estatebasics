@@ -19,7 +19,7 @@ You can also host these files and use the editor online. Opening index.html by d
 4. Adjust **Horizon tilt** to remove sideways tilt. Use **Horizon pitch** for forward/backward levelling. Brightness and contrast are preview/export settings; your source files on disk stay unchanged. Reset restores neutral adjustments.
 5. Under **Doorway connections**, choose a destination, press **Place a connection**, then click that destination’s doorway in the current panorama. The marker and surrounding direction can now lead there. Go to the destination and add its return connection separately.
 6. In **Branding, music & transitions**, choose instant switching or a crossfade. You can hide visitor markers while keeping directional navigation. Increase click tolerance if doorways are difficult to select; reduce it if nearby doorways compete. The nearest connected direction wins. A click in an unconnected direction stays in the current photo.
-7. The Estate Basics wordmark follows your existing estatebasics.sg branding. You may replace it with a PNG/JPG/WebP logo. Music upload is optional. Provide your own authorised MP3, OGG, WAV or M4A file under 25 MiB; no music is bundled. Visitors explicitly choose Play music. Playback pauses when the page is hidden.
+7. The logo shows only “estatebasics”, without the Property Guidance subtitle. You may replace it with a PNG/JPG/WebP logo. Music upload is optional. Provide your own authorised MP3, OGG, WAV or M4A file under 25 MiB; no music is bundled. Visitors explicitly choose Play music. Playback pauses when the page is hidden.
 8. Choose **Preview tour**. A visitor view opens with the entrance, room buttons, branding, fullscreen and any music. Drag to look and click toward a connected doorway to move. Every entry to a photo uses its saved starting view. Keyboard users can Tab to room buttons and visible doorway markers, then press Enter.
 9. Return to **Properties** and choose **Back up all**. Store this backup ZIP somewhere you can find it. Backups contain the optimised tour photos, all settings, custom logos and audio. Keep your original high-resolution photos separately.
 10. Choose **Export tour** for the current property, or **Export website** for all properties with photos. The ZIP contains the viewer, editor, media and stable tour IDs. Export is a download, not an upload.
@@ -84,3 +84,50 @@ Reference documentation:
 - https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
 - https://developers.cloudflare.com/pages/platform/limits/
 - https://media.propertyguru.com.sg/pdf/agent_welcome_guide.pdf
+
+
+## Detailed connection editing
+
+You have three different drag gestures:
+
+1. **Drag the panorama:** hold an empty part of the photo and drag to look around. This also works while “Place a connection” is active. Looking around does not place a new connection. Release, then make a short click to place the marker.
+2. **Drag a destination thumbnail (desktop):** from Rooms & positions, drag the photo of the room you want to enter onto its doorway, wall or floor in the current panorama. This creates a connection to the dragged room. You cannot drop the current room onto itself. On phones/tablets, use the destination selector and Place button instead; this avoids relying on desktop drag-and-drop.
+3. **Drag an existing marker:** in the editor, hold a marker and drag it to its new position. Only the marker moves; the panorama does not rotate during this drag. The position saves when you release. Press Escape during the drag to restore its old position. Touch dragging works on the marker too.
+
+### Choose and edit the connection appearance
+
+- Before creating a marker, choose its **New marker icon** and **Place on** style. Choose Arrow, Chevron, Doorway, Location pin, Footsteps or Circle.
+- **Wall · upright** keeps the icon upright. Place it on a wall or doorway.
+- **Floor · flat** gives the icon a flatter perspective, like a floor navigation marker. Drag it onto the visible floor. The floor option styles a panorama overlay; it does not detect the floor or reconstruct a 3D surface.
+- Click a marker, or its row under Doorway connections, to open **Selected connection**. In editing this selects the marker; visitor preview makes it navigate normally.
+- Change its destination, icon, wall/floor style, size (24–72 px), or icon rotation (-180° to 180°). Rotation turns the symbol within the marker.
+- Use the left/right and up/down degree fields for fine positioning. A negative up/down value moves below the horizon. You can position a floor marker by dragging rather than entering numbers.
+- For keyboard positioning, focus a marker and press an arrow key for a 1° move, or Shift + arrow for a 5° move.
+- In the editor, use the room list or directional clicks on empty photo areas to change rooms. Use **Preview tour** to test the visitor experience. The visitor can still click near a connected direction without hitting the marker exactly.
+- Create the return connection separately in the destination room. A connection from Living room to Kitchen does not know which doorway position to use for Kitchen to Living room.
+
+Older backups and tours still open. Connections without appearance settings use the upright arrow at the default size.
+
+## How a link works on estatebasics.sg
+
+If the tour files are published in your current website's `tours/` folder, the studio would be at:
+
+`https://estatebasics.sg/tours/`
+
+A **format example only, not a published property**, is:
+
+`https://estatebasics.sg/tours/tour.html?tour=t-example-apartment`
+
+- `estatebasics.sg` is your existing website domain; this option does not require another domain purchase.
+- `/tours/tour.html` is the visitor viewer file.
+- `?tour=t-example-apartment` selects that property's exported folder. Real properties created in the studio receive a unique `t-…` ID automatically; the example ID is only illustrative.
+- For that example to work, the server would need `tours/properties/t-example-apartment/tour.json` and its `assets/` files, plus the shared viewer files.
+- A locally saved draft, localhost preview or generated URL is not yet an online tour. Exporting downloads a ZIP; the files must then be uploaded and deployed before visitors can access them.
+- You can keep editing a property and republish under the same ID, so its existing link stays the same. Creating a separate new property creates a different ID/link.
+
+In **Link & embed**, use `https://estatebasics.sg/tours/` as the published website address. The app produces the actual URL for your selected property and offers two website options:
+
+1. **Website button HTML:** add a “Take a 360° tour” link/button to a property page. It opens the tour separately. This is the simplest option for a visitor on a phone.
+2. **Embed code:** paste the iframe into a page that accepts custom HTML to show the tour inside the existing property page.
+
+The source is currently supplied as a GitHub draft change; it does not become live merely because the link panel displays a URL. Publish the reviewed code and each property's exported media to activate the online links. The current homepage is not modified by the tour editor.

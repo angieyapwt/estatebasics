@@ -23,5 +23,18 @@
 .photo-drop-ready::after{content:'Drop this room onto the doorway, wall or floor to connect it';position:absolute;left:15px;right:15px;top:15px;padding:12px;background:#193c30ed;color:white;border-radius:7px;z-index:12;font-size:12px;pointer-events:none}
 .share-explainer{margin:24px 0;padding:15px;background:#edf3e8;border-radius:8px;font-size:12px}
 .share-explainer summary{cursor:pointer;font-weight:600}
+.order-help{font-size:10px;color:var(--muted);line-height:1.65;margin-top:12px}
+.scene-row{position:relative;display:flex;align-items:stretch;gap:3px;flex-shrink:0}
+.scene-row .scene-item{min-width:0;max-width:none;flex:1;width:calc(100% - 23px)}
+.scene-item-name{flex:1;min-width:0}
+.scene-reorder-handle{flex:0 0 21px;width:21px;padding:3px 0;border:0;background:transparent;color:#7a8c7b;font-size:23px;cursor:grab;touch-action:none;user-select:none}
+.scene-reorder-handle:active{cursor:grabbing;background:#dce9d5}
+.scene-row.drop-before::before,.scene-row.drop-after::after{content:'';position:absolute;height:3px;background:#438358;left:0;right:0;z-index:5;border-radius:2px}
+.scene-row.drop-before::before{top:-5px}.scene-row.drop-after::after{bottom:-5px}
+.scene-row.dragging-photo{opacity:.55}
+.doorway[data-transparent=true] .doorway-face{background:transparent;border-color:transparent;box-shadow:none;color:white}
+.doorway[data-transparent=true] .doorway-face svg{filter:drop-shadow(0 1px 2px #132b24) drop-shadow(0 0 1px #132b24)}
+.tour-controls button:disabled{opacity:.35;cursor:default}
+@media(max-width:800px){.scene-row{min-width:175px;max-width:205px}.scene-row .scene-item{min-width:0;max-width:none}.scene-reorder-handle{flex-basis:27px;width:27px}.scene-row.drop-before::before,.scene-row.drop-after::after{top:0;bottom:0;width:3px;height:auto;right:auto}.scene-row.drop-before::before{left:-5px}.scene-row.drop-after::after{left:auto;right:-5px}.order-help{clear:both;padding-top:7px;margin-bottom:8px}}
 .share-explainer ol{padding-left:20px}.share-explainer li{margin:12px 0}.share-explainer code{overflow-wrap:anywhere;font-size:10px}
 @media(max-width:800px){.connection-details{padding:15px}.connection-details .control-pair select{font-size:12px}.scene-item[draggable=true]{cursor:pointer}}

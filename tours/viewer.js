@@ -21,7 +21,7 @@ export class TourViewer {
   hotspots(s){return (this.editing||this.property.showMarkers)?s.links.map((link,index)=>({id:`link-${index}`,pitch:link.pitch,yaw:link.yaw,type:'info',cssClass:'doorway',createTooltipFunc:node=>this.makeMarker(node,link,index),clickHandlerFunc:()=>{if(!this.editing)this.go(link.target);}})):[];}
   makeMarker(node,link,index){
     const style=connectionStyle(link);const name=this.property.scenes.find(x=>x.id===link.target)?.name||'Next room';
-    node.dataset.linkIndex=index;node.dataset.surface=style.surface;node.classList.toggle('editable-marker',this.editing);node.classList.toggle('selected-marker',this.selection===index);
+    node.dataset.linkIndex=index;node.dataset.surface=style.surface;node.dataset.transparent=String(style.transparent);node.classList.toggle('editable-marker',this.editing);node.classList.toggle('selected-marker',this.selection===index);
     node.style.setProperty('--marker-size',style.size+'px');node.style.setProperty('--marker-rotation',style.rotation+'deg');node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',this.editing?`Edit connection to ${name}`:`Go to ${name}`);
     const face=document.createElement('span');face.className='doorway-face';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',CONNECTION_ICONS[style.icon].path);svg.append(path);face.append(svg);
     const label=document.createElement('span');label.className='doorway-label';label.textContent=name;node.append(face,label);

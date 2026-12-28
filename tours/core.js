@@ -3,7 +3,12 @@ export const uid = (prefix='') => prefix + crypto.randomUUID();
 export const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, Number(n) || 0));
 export const wrap = n => ((n + 180) % 360 + 360) % 360 - 180;
 export const CONNECTION_ICONS={arrow:{label:'Arrow',path:'M12 21V3m-7 7 7-7 7 7'},chevron:{label:'Chevron',path:'m5 15 7-7 7 7m-14 5 7-7 7 7'},door:{label:'Doorway',path:'M4 21V3h16v18M8 21V6l9-2v17M13 13h1'},pin:{label:'Location pin',path:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM9 10a3 3 0 1 0 6 0 3 3 0 0 0-6 0'},steps:{label:'Footsteps',path:'M5 11c-4-3-2-9 1-9s5 5 3 8Zm-1 3 4-1 1 5-4 1Zm11-3c-2-3 0-8 3-7s4 7 0 9Zm0 3 4 1-1 5-4-1Z'},ring:{label:'Circle',path:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'}};
-export function connectionStyle(link){return {icon:Object.hasOwn(CONNECTION_ICONS,link.icon)?link.icon:'arrow',surface:link.surface==='floor'?'floor':'wall',size:clamp(link.size??40,24,72),rotation:clamp(link.rotation??0,-180,180)};}
+export function connectionStyle(link){return {icon:Object.hasOwn(CONNECTION_ICONS,link.icon)?link.icon:'arrow',surface:link.surface==='floor'?'floor':'wall',size:clamp(link.size??40,24,72),rotation:clamp(link.rotation??0,-180,180),transparent:link.transparent!==false};}
+export function reorderScene(property,sourceId,targetId,after=false){
+  const source=property.scenes.findIndex(s=>s.id===sourceId),target=property.scenes.findIndex(s=>s.id===targetId);
+  if(source<0||target<0||source===target)return false;
+  const [photo]=property.scenes.splice(source,1);const position=property.scenes.findIndex(s=>s.id===targetId)+(after?1:0);property.scenes.splice(position,0,photo);property.firstScene=property.scenes[0].id;return true;
+}
 export function angularDistance(a, b) {
   const rad = Math.PI / 180;
   const cos = Math.sin(a.pitch*rad)*Math.sin(b.pitch*rad) + Math.cos(a.pitch*rad)*Math.cos(b.pitch*rad)*Math.cos(wrap(a.yaw-b.yaw)*rad);
@@ -31,7 +36,7 @@ export function validateProperty(p) {
     if(!/^s-[a-zA-Z0-9-]{1,75}$/.test(s.id)||typeof s.name!=='string'||s.name.length>100||!validAsset(s.asset)||!num(s.yaw,-360,360)||!num(s.pitch,-90,90)||!num(s.hfov,30,120)||!num(s.brightness,60,150)||!num(s.contrast,60,150)||!num(s.roll,-45,45)||!num(s.horizonPitch,-45,45)||!Array.isArray(s.links)||s.links.length>250) throw Error('Invalid photo settings.');
     for(const l of s.links) {
       if(!ids.has(l.target)||l.target===s.id||!num(l.yaw,-360,360)||!num(l.pitch,-90,90)) throw Error('A connection points to a missing photo.');
-      if((l.icon!==undefined&&!Object.hasOwn(CONNECTION_ICONS,l.icon))||(l.surface!==undefined&&!['wall','floor'].includes(l.surface))||(l.size!==undefined&&!num(l.size,24,72))||(l.rotation!==undefined&&!num(l.rotation,-180,180)))throw Error('Invalid connection appearance.');
+      if((l.icon!==undefined&&!Object.hasOwn(CONNECTION_ICONS,l.icon))||(l.surface!==undefined&&!['wall','floor'].includes(l.surface))||(l.size!==undefined&&!num(l.size,24,72))||(l.rotation!==undefined&&!num(l.rotation,-180,180))||(l.transparent!==undefined&&typeof l.transparent!=='boolean'))throw Error('Invalid connection appearance.');
     }
   }
   if((p.logo&&!validAsset(p.logo))||(p.music&&!validAsset(p.music))) throw Error('Invalid media filename.');

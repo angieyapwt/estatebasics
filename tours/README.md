@@ -131,3 +131,28 @@ In **Link & embed**, use `https://estatebasics.sg/tours/` as the published websi
 2. **Embed code:** paste the iframe into a page that accepts custom HTML to show the tour inside the existing property page.
 
 The source is currently supplied as a GitHub draft change; it does not become live merely because the link panel displays a URL. Publish the reviewed code and each property's exported media to activate the online links. The current homepage is not modified by the tour editor.
+
+
+## Arrange photos in the order your clients should see
+
+Your import order does not have to be your tour order. In **Rooms & positions**:
+
+1. Drag a photo thumbnail above or below another photo **within the list**. An insertion line shows where it will go. You can reorder the currently open photo too.
+2. On a phone/tablet, hold the **⠿ handle** beside a photo and drag it to another position. On smaller screens the list runs horizontally. You can also use this handle with a mouse.
+3. Keyboard option: Tab to a photo's **Reorder** handle and press Up or Down to move it one place.
+4. The first photo becomes the tour entrance when you reorder. The room list in visitor preview follows your saved order. **Previous** and **Next** also follow this order, so clients can move through the sequence you chose.
+5. Reordering stays saved when you reload and is included in website exports and backups. Doorway connections still link the same rooms by ID; reordering does not move their markers or change their destinations.
+
+Drag **within the photo list** to reorder. Drag **from the list onto the panorama** to create a connection. Drag **the panorama itself** to look around. These are separate actions. The “Set as tour entrance” button now also moves that photo to the top of the list.
+
+## Reuse your last marker style
+
+New markers inherit your last-used **icon, wall/floor style, marker size, icon rotation and transparent-background setting**. This works for click placement and thumbnail drops onto the panorama.
+
+- Set the controls under **New marker**, or edit an existing connection's appearance. Those choices become the style for the next marker.
+- When you drag/reposition an existing marker, its appearance stays unchanged and becomes the style used for your next new marker.
+- The app remembers this preference across rooms, properties and reloads in the same browser on this device. It does not automatically copy browser preferences to a different device. Every placed marker's individual settings are included in backup and website exports.
+- **Transparent background · no circle** is enabled by default: the symbol stays visible with a subtle contrast shadow and no solid circular background. Floor perspective still applies. Turn it off if you prefer a filled circular marker.
+- Changing the style for the next marker does not restyle all existing connections. Each existing marker can be selected and adjusted separately.
+
+After editing the order or markers, export and publish again to update what clients see online. The property link stays the same.

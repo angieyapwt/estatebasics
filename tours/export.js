@@ -1,6 +1,6 @@
 import {assetKeys,validateProperty} from './core.js';
 import {getAsset,importRecords,listProperties} from './store.js';
-export const SITE_FILES=['index.html','tour.html','styles.css','connections.css','app.js','core.js','store.js','viewer.js','tour.js','export.js','demo.js','assets/favicon.svg','vendor/pannellum.js','vendor/pannellum.css','vendor/PANNELLUM-LICENSE.txt','vendor/jszip.min.js','vendor/JSZIP-LICENSE.txt','README.md','launch.py','START-TOUR.cmd','.nojekyll','demo/entrance.svg','demo/living.svg','demo/kitchen.svg'];
+export const SITE_FILES=['index.html','tour.html','styles.css','connections.css','app.js','core.js','store.js','viewer.js','tour.js','export.js','demo.js','assets/favicon.svg','vendor/pannellum.js','vendor/pannellum.css','vendor/PANNELLUM-LICENSE.txt','vendor/jszip.min.js','vendor/JSZIP-LICENSE.txt','README.md','GETTING-STARTED.html','launch.py','START-TOUR.cmd','.nojekyll','demo/entrance.svg','demo/living.svg','demo/kitchen.svg'];
 export function download(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 async function fileAt(path){const res=await fetch(path);if(!res.ok)throw Error(`Could not read ${path}. Open the studio using the launcher or its hosted address.`);return res.blob();}
 export async function exportWebsite(properties,onProgress=()=>{}) {

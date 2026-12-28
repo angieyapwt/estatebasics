@@ -130,7 +130,7 @@ In **Link & embed**, use `https://estatebasics.sg/tours/` as the published websi
 1. **Website button HTML:** add a “Take a 360° tour” link/button to a property page. It opens the tour separately. This is the simplest option for a visitor on a phone.
 2. **Embed code:** paste the iframe into a page that accepts custom HTML to show the tour inside the existing property page.
 
-The source is currently supplied as a GitHub draft change; it does not become live merely because the link panel displays a URL. Publish the reviewed code and each property's exported media to activate the online links. The current homepage is not modified by the tour editor.
+The studio is published at https://estatebasics.sg/tours/. Each property still needs its own exported media uploaded before its client link works. Follow https://estatebasics.sg/tours/GETTING-STARTED.html for the exact upload steps. The current homepage is not modified by the tour editor.
 
 
 ## Arrange photos in the order your clients should see
@@ -156,3 +156,8 @@ New markers inherit your last-used **icon, wall/floor style, marker size, icon r
 - Changing the style for the next marker does not restyle all existing connections. Each existing marker can be selected and adjusted separately.
 
 After editing the order or markers, export and publish again to update what clients see online. The property link stays the same.
+
+
+## Online studio and publishing guide
+
+Open https://estatebasics.sg/tours/ to edit online. For the full photo-to-client-link walkthrough, open https://estatebasics.sg/tours/GETTING-STARTED.html. Normal property updates only require uploading the exported `properties/` folder into the repository's existing `tours/` folder. Drafts stay in the current browser until explicitly exported and published.

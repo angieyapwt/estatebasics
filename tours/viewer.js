@@ -3,13 +3,14 @@ export class TourViewer {
   constructor(container,property,assetUrl,{scene,editing=false,onScene=()=>{},onPoint=()=>{},onMiss=()=>{},onError=()=>{},onConnectionSelect=()=>{},onConnectionMove=()=>{}}={}) {
     if(typeof container==='string')container=document.getElementById(container);
     Object.assign(this,{property,container,editing,onScene,onPoint,onMiss,onConnectionSelect,onConnectionMove});
-    this.urls=assetUrl;this.placing=false;this.loading=true;this.scene=scene||property.firstScene;this.selection=null;this.markerDrag=null;
+    this.urls=assetUrl;this.placing=false;this.loading=true;this.scene=scene||property.firstScene;this.selection=null;this.markerDrag=null;this.viewAspect=this.aspect();
     this.abort=new AbortController();const scenes={};for(const s of property.scenes)scenes[s.id]=this.config(s);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.viewer=pannellum.viewer(container,{default:{firstScene:this.scene,autoLoad:true,showControls:false,showFullscreenCtrl:false,showZoomCtrl:false,sceneFadeDuration:reduced?0:property.fade,escapeHTML:true,mouseZoom:true,keyboardZoom:true,friction:0.2},scenes});
     this.viewer.on('scenechange',id=>{const previous=this.current();if(previous)this.container.querySelectorAll('.pnlm-fade-img').forEach(n=>n.style.filter=`brightness(${previous.brightness}%) contrast(${previous.contrast}%)`);this.scene=id;this.selection=null;this.loading=true;this.applyFilter();this.onScene(id);});
-    this.viewer.on('load',()=>{this.loading=false;this.applyFilter();});
+    this.viewer.on('load',()=>{this.loading=false;this.viewer.setHfovBounds([this.displayHfov(30),this.displayHfov(120)]);this.viewer.setHfov(this.displayHfov(this.current().hfov),false);this.applyFilter();});
     this.viewer.on('error',message=>{this.loading=false;onError(message);});
+    this.resizeObserver=new ResizeObserver(()=>{const aspect=this.aspect();if(Math.abs(aspect-this.viewAspect)<.001)return;const hfov=this.canonicalHfov(this.viewer.getHfov());this.viewAspect=aspect;this.viewer.resize();this.viewer.setHfovBounds([this.displayHfov(30),this.displayHfov(120)]);this.viewer.setHfov(this.displayHfov(hfov),false);});this.resizeObserver.observe(container);
     this.down=null;this.maxMove=0;this.multitouch=false;const options={capture:true,signal:this.abort.signal};
     container.addEventListener('pointerdown',e=>{if(e.button!==0 || e.target.closest('button,.pnlm-hotspot-base,.pnlm-controls'))return;if(!e.isPrimary){this.multitouch=true;return;}this.multitouch=false;this.down={x:e.clientX,y:e.clientY,time:performance.now(),id:e.pointerId};this.maxMove=0;},options);
     container.addEventListener('pointermove',e=>{if(this.down&&e.pointerId===this.down.id)this.maxMove=Math.max(this.maxMove,Math.hypot(e.clientX-this.down.x,e.clientY-this.down.y));},options);
@@ -17,7 +18,11 @@ export class TourViewer {
     container.addEventListener('pointerup',e=>{const d=this.down;if(!d||d.id!==e.pointerId)return;this.down=null;if(this.multitouch||Math.max(this.maxMove,Math.hypot(e.clientX-d.x,e.clientY-d.y))>8||performance.now()-d.time>650||this.loading||e.target.closest('button,.pnlm-hotspot-base,.pnlm-controls'))return;const point=this.coords(e);if(this.placing){this.onPoint(point);return;}const link=pickLink(this.current().links,point,this.property.radius);if(link)this.go(link.target);else this.onMiss();},options);
   }
   coords(e){const rect=this.container.getBoundingClientRect();const [pitch,yaw]=this.viewer.mouseEventToCoords({clientX:clamp(e.clientX,rect.left,rect.right),clientY:clamp(e.clientY,rect.top,rect.bottom)});return {pitch:clamp(pitch,-89,89),yaw:wrap(yaw)};}
-  config(s){return {type:'equirectangular',panorama:this.urls(s.asset),yaw:s.yaw,pitch:s.pitch,hfov:s.hfov,minHfov:30,maxHfov:120,horizonRoll:s.roll,horizonPitch:s.horizonPitch,hotSpots:this.hotspots(s)};}
+  aspect(){return Math.min(1,this.container.clientWidth/Math.max(1,this.container.clientHeight));}
+  displayHfov(hfov){return 2*Math.atan(Math.tan(hfov*Math.PI/360)*this.viewAspect)*180/Math.PI;}
+  canonicalHfov(hfov){return clamp(2*Math.atan(Math.tan(hfov*Math.PI/360)/this.viewAspect)*180/Math.PI,30,120);}
+  setView(view,duration=false){this.viewer.lookAt(view.pitch,view.yaw,this.displayHfov(view.hfov),duration);}
+  config(s){return {type:'equirectangular',panorama:this.urls(s.asset),yaw:s.yaw,pitch:s.pitch,hfov:this.displayHfov(s.hfov),minHfov:this.displayHfov(30),maxHfov:this.displayHfov(120),horizonRoll:s.roll,horizonPitch:s.horizonPitch,hotSpots:this.hotspots(s)};}
   hotspots(s){return (this.editing||this.property.showMarkers)?s.links.map((link,index)=>({id:`link-${index}`,pitch:link.pitch,yaw:link.yaw,type:'info',cssClass:'doorway',createTooltipFunc:node=>this.makeMarker(node,link,index),clickHandlerFunc:()=>{if(!this.editing)this.go(link.target);}})):[];}
   makeMarker(node,link,index){
     const style=connectionStyle(link);const name=this.property.scenes.find(x=>x.id===link.target)?.name||'Next room';
@@ -45,11 +50,11 @@ export class TourViewer {
   finishDrag(cancelled){const d=this.markerDrag;if(!d)return;this.markerDrag=null;d.node.classList.remove('dragging-marker');if(d.node.hasPointerCapture(d.pointerId))d.node.releasePointerCapture(d.pointerId);if(cancelled)this.moveConnection(d.index,d.origin,true);else if(d.moved){const l=this.current().links[d.index];this.onConnectionMove(d.index,{pitch:l.pitch,yaw:l.yaw},true);}}
   refreshConnections(){this.finishDrag(false);for(const hotspot of [...(this.viewer.getConfig().hotSpots||[])])this.viewer.removeHotSpot(hotspot.id,this.scene);for(const hotspot of this.hotspots(this.current()))this.viewer.addHotSpot(hotspot,this.scene);}
   current(){return this.property.scenes.find(s=>s.id===this.scene);}
-  go(id){if(this.loading||this.placing||this.markerDrag||id===this.scene)return;const s=this.property.scenes.find(x=>x.id===id);if(s){this.loading=true;this.viewer.loadScene(id,s.pitch,s.yaw,s.hfov);}}
-  reset(){const s=this.current();this.viewer.lookAt(s.pitch,s.yaw,s.hfov,400);}
+  go(id){if(this.loading||this.placing||this.markerDrag||id===this.scene)return;const s=this.property.scenes.find(x=>x.id===id);if(s){this.loading=true;this.viewer.loadScene(id,s.pitch,s.yaw,this.displayHfov(s.hfov));}}
+  reset(){this.setView(this.current(),400);}
   applyFilter(){const s=this.current();if(!s)return;this.container.querySelectorAll('.pnlm-render-container canvas').forEach(node=>node.style.filter=`brightness(${s.brightness}%) contrast(${s.contrast}%)`);}
-  getView(){return {yaw:this.viewer.getYaw(),pitch:this.viewer.getPitch(),hfov:this.viewer.getHfov()};}
+  getView(){return {yaw:this.viewer.getYaw(),pitch:this.viewer.getPitch(),hfov:this.canonicalHfov(this.viewer.getHfov())};}
   adjust(){const s=this.current();this.viewer.setHorizonRoll(s.roll);this.viewer.setHorizonPitch(s.horizonPitch);this.applyFilter();}
   fullscreen(){this.viewer.toggleFullscreen();}
-  destroy(){this.finishDrag(false);this.abort.abort();this.viewer.destroy();}
+  destroy(){this.finishDrag(false);this.resizeObserver.disconnect();this.abort.abort();this.viewer.destroy();}
 }

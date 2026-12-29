@@ -1,4 +1,4 @@
-import {pickLink,connectionStyle,CONNECTION_ICONS,clamp,wrap} from './core.js';
+import {pickLink,connectionStyle,CONNECTION_ICONS,clamp,wrap} from './core.js?v=20261229-music';
 export class TourViewer {
   constructor(container,property,assetUrl,{scene,editing=false,onScene=()=>{},onPoint=()=>{},onMiss=()=>{},onError=()=>{},onConnectionSelect=()=>{},onConnectionMove=()=>{}}={}) {
     if(typeof container==='string')container=document.getElementById(container);
@@ -29,7 +29,7 @@ export class TourViewer {
     node.dataset.linkIndex=index;node.dataset.surface=style.surface;node.dataset.transparent=String(style.transparent);node.classList.toggle('editable-marker',this.editing);node.classList.toggle('selected-marker',this.selection===index);
     node.style.setProperty('--marker-size',style.size+'px');node.style.setProperty('--marker-rotation',style.rotation+'deg');node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',this.editing?`Edit connection to ${name}`:`Go to ${name}`);
     const face=document.createElement('span');face.className='doorway-face';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',CONNECTION_ICONS[style.icon].path);svg.append(path);face.append(svg);
-    const label=document.createElement('span');label.className='doorway-label';label.textContent=name;node.append(face,label);
+    node.append(face);
     if(this.editing)node.title='Drag this marker to move it. Select it to change its icon, wall/floor style, size or rotation. Arrow keys move it; Shift + arrow moves faster.';
     node.addEventListener('keydown',e=>{
       if(this.editing&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();const step=e.shiftKey?5:1;this.select(index);this.moveConnection(index,{yaw:wrap(link.yaw+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0)),pitch:clamp(link.pitch+(e.key==='ArrowUp'?step:e.key==='ArrowDown'?-step:0),-89,89)},true);}

@@ -1,4 +1,5 @@
 export const SCHEMA = 1;
+export const DEFAULT_MUSIC='assets/tour-background.mp3';
 export const cleanRoomLabel=name=>String(name).trim().replace(/(?:\.(?:jpe?g|png|webp|avif|heic|heif|jfif|bmp|tiff?|gif|svg))+$/i,'').trim();
 export const uid = (prefix='') => prefix + crypto.randomUUID();
 export const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, Number(n) || 0));
@@ -20,7 +21,7 @@ export function pickLink(links, point, tolerance=60) {
   return links.map(link=>({link,distance:angularDistance(link,point)})).filter(x=>x.distance<=tolerance).sort((a,b)=>a.distance-b.distance)[0]?.link || null;
 }
 export function newProperty(title) {
-  return {version:SCHEMA,id:uid('t-'),title,updatedAt:Date.now(),firstScene:null,scenes:[],fade:700,radius:60,showMarkers:true,showLogo:true,wideViewDefaults:1,volume:0.25,logo:null,music:null};
+  return {version:SCHEMA,id:uid('t-'),title,updatedAt:Date.now(),firstScene:null,scenes:[],fade:700,radius:60,showMarkers:true,showLogo:true,wideViewDefaults:1,volume:0.25,logo:null,music:null,musicEnabled:true};
 }
 export function newScene(name,asset,width,height) {
   return {id:uid('s-'),name,asset,width,height,yaw:0,pitch:0,hfov:120,brightness:100,contrast:100,roll:0,horizonPitch:0,links:[]};
@@ -31,6 +32,7 @@ function num(x,lo,hi) {return typeof x==='number' && Number.isFinite(x) && x>=lo
 export function validateProperty(p) {
   if(!p || p.version!==SCHEMA || !/^t-[a-zA-Z0-9-]{1,75}$/.test(p.id) || typeof p.title!=='string' || p.title.length>120 || !Array.isArray(p.scenes) || p.scenes.length>250) throw Error('This is not a supported Estate Basics tour.');
   if(!num(p.fade,0,3000)||!num(p.radius,10,90)||!num(p.volume,0,1)||typeof p.showMarkers!=='boolean') throw Error('Invalid tour settings.');
+  if(p.musicEnabled!==undefined&&typeof p.musicEnabled!=='boolean')throw Error('Invalid music setting.');
   if(p.showLogo!==undefined&&typeof p.showLogo!=='boolean')throw Error('Invalid logo visibility.');
   const ids=new Set(p.scenes.map(s=>s.id));
   if(ids.size!==p.scenes.length || (p.scenes.length && !ids.has(p.firstScene))) throw Error('Invalid tour entrance or duplicate photo IDs.');
@@ -50,5 +52,5 @@ export function getShare(base,id) {
   url.search='';url.hash='';if(!url.pathname.endsWith('/'))url.pathname+='/';
   const tour=new URL('tour.html',url);tour.searchParams.set('tour',id);
   const escaped=tour.href.replaceAll('&','&amp;').replaceAll('"','&quot;');
-  return {link:tour.href,embed:`<iframe src="${escaped}" title="360-degree property tour" width="100%" height="600" style="border:0;border-radius:12px" allow="fullscreen" allowfullscreen loading="lazy"></iframe>`,button:`<a href="${escaped}" target="_blank" rel="noopener">Take a 360° tour</a>`};
+  return {link:tour.href,embed:`<iframe src="${escaped}" title="360-degree property tour" width="100%" height="600" style="border:0;border-radius:12px" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`,button:`<a href="${escaped}" target="_blank" rel="noopener">Take a 360° tour</a>`};
 }

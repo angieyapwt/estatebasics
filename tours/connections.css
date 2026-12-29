@@ -4,7 +4,7 @@
 .doorway-face{width:100%;height:100%;border:2px solid #fff;border-radius:50%;background:#193e36d9;box-shadow:0 3px 14px #0005;display:grid;place-items:center;pointer-events:none;transform-origin:50% 50%}
 .doorway-face svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--marker-rotation,0deg));pointer-events:none}
 .doorway[data-surface=floor] .doorway-face{transform:perspective(150px) rotateX(54deg);background:#fafffff0;color:#215840;border-color:#fff;box-shadow:0 5px 15px #0005}
-.doorway .doorway-label{top:calc(var(--marker-size,40px) + 6px);left:50%;transform:translateX(-50%);max-width:180px;white-space:normal;text-align:center;min-width:70px;font-size:10px;line-height:1.4}
+.doorway .doorway-label{display:none;top:calc(var(--marker-size,40px) + 6px);left:50%;transform:translateX(-50%);max-width:180px;white-space:normal;text-align:center;min-width:70px;font-size:10px;line-height:1.4}
 .doorway.editable-marker{cursor:grab}
 .doorway.dragging-marker{cursor:grabbing;z-index:30}
 .doorway.selected-marker .doorway-face{outline:3px solid #a8e5a1;outline-offset:4px}

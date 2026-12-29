@@ -1,4 +1,4 @@
-import {DEFAULT_MUSIC} from './core.js?v=20261229-music';
+import {DEFAULT_MUSIC} from './core.js?v=20261229-smooth';
 
 export function setupTourAudio(property,assetUrl,button,notify=()=>{}){
  button.hidden=true;

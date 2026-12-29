@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "id": "t-af0aa3fc-a75e-4421-a733-e13000de985b",
+  "title": "Lake Grande",
+  "updatedAt": 1798532546751,
+  "firstScene": "s-6c14c99a-8dfd-4af1-b06b-15f3c16e035b",
+  "scenes": [
+    {
+      "id": "s-6c14c99a-8dfd-4af1-b06b-15f3c16e035b",
+      "name": "Corridor",
+      "asset": "photo-987fd602-de1b-4404-82e2-15b22577fa57.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -11.133336852424009,
+      "pitch": 0,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-1c2e82b8-cea7-4af8-adf4-10252d9dcb74",
+          "pitch": -33.24185203790603,
+          "yaw": -28.887877073231664,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-e1f6c679-2032-4323-b776-8624f395ba39",
+          "pitch": -22.627566077651192,
+          "yaw": -19.169588057677856,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_120819_S.jpg",
+      "roomKind": "Corridor",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-1c2e82b8-cea7-4af8-adf4-10252d9dcb74",
+      "name": "Kitchen",
+      "asset": "photo-668fe5b1-53df-46b7-910e-6c76ac5b9a3e.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -6.658971356139318,
+      "pitch": -0.47419841653116146,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-6c14c99a-8dfd-4af1-b06b-15f3c16e035b",
+          "pitch": -33.69821095568915,
+          "yaw": -172.59163724275618,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-e1f6c679-2032-4323-b776-8624f395ba39",
+          "pitch": -33.42003626909261,
+          "yaw": 49.50569611600736,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-89e59a8b-0fc2-45c4-9da8-2f2ae0ef5cbd",
+          "pitch": -24.532352189386245,
+          "yaw": -9.437362647952,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_120414_S.jpg",
+      "roomKind": "Kitchen",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-e1f6c679-2032-4323-b776-8624f395ba39",
+      "name": "Living Room",
+      "asset": "photo-f483088c-105b-4392-a235-dab44b465ecc.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -132.8185461661243,
+      "pitch": 3.967940168921072,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-30b2b4a7-6c76-4b29-a8e3-3418e0fe16b5",
+          "pitch": -29.078773128377453,
+          "yaw": -49.13946671617623,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
+          "pitch": -42.17155309720471,
+          "yaw": -89.96764519210615,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-89e59a8b-0fc2-45c4-9da8-2f2ae0ef5cbd",
+          "pitch": -24.03912034205211,
+          "yaw": 170.1572766196241,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-6c14c99a-8dfd-4af1-b06b-15f3c16e035b",
+          "pitch": -25.89773248421524,
+          "yaw": 23.462579855225613,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_120052_S.jpg",
+      "roomKind": "Living Room",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-30b2b4a7-6c76-4b29-a8e3-3418e0fe16b5",
+      "name": "Loft",
+      "asset": "photo-b50fea31-0044-47fb-8159-f9b962be924b.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": 66.34231988614647,
+      "pitch": -2.5003171020210275,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-e1f6c679-2032-4323-b776-8624f395ba39",
+          "pitch": -63.03346330511255,
+          "yaw": 115.60996747035347,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_120230_S.jpg",
+      "roomKind": "Loft",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-89e59a8b-0fc2-45c4-9da8-2f2ae0ef5cbd",
+      "name": "Balcony",
+      "asset": "photo-a2fb4467-c244-46d7-8923-f3b15d1d219e.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -52.565684316494355,
+      "pitch": -3.1855346374913727,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-1c2e82b8-cea7-4af8-adf4-10252d9dcb74",
+          "pitch": -31.86428039143227,
+          "yaw": -150.84099563681252,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-e1f6c679-2032-4323-b776-8624f395ba39",
+          "pitch": -27.670627460701127,
+          "yaw": 154.48987432479453,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-30b2b4a7-6c76-4b29-a8e3-3418e0fe16b5",
+          "pitch": 1.560401753442732,
+          "yaw": 147.90066726490193,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_120623_S.jpg",
+      "roomKind": "Balcony",
+      "nameOrigin": "suggested",
+      "nameSuggestion": {
+        "source": "photo",
+        "review": true,
+        "uncertain": false,
+        "alternatives": [
+          "Living Room",
+          "Loft",
+          "Study Room"
+        ]
+      }
+    },
+    {
+      "id": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
+      "name": "Corridor 2",
+      "asset": "photo-7dfa8191-fb30-4fb4-ab04-9fd0bc8cbab1.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": 177.61829008006146,
+      "pitch": -1.902360886828669,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-df5145d4-5f0b-4911-8f49-11f48ebba20d",
+          "pitch": -48.15878263568491,
+          "yaw": -76.12731019606338,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-e1f6c679-2032-4323-b776-8624f395ba39",
+          "pitch": -31.41668638888579,
+          "yaw": 12.273876191255908,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-c7a110d7-34f6-4df5-a46d-40b403a4d3fd",
+          "pitch": -48.682584844273286,
+          "yaw": 139.9471994543767,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-cd1a9b88-a6c1-4097-bcda-7e2228bc902c",
+          "pitch": -40.418287219526626,
+          "yaw": -156.02177626419075,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-de1d966d-af80-43ab-b666-c20d554fd027",
+          "pitch": -26.28248679419914,
+          "yaw": 172.53602485306135,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115829_S.jpg",
+      "roomKind": "Corridor",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-df5145d4-5f0b-4911-8f49-11f48ebba20d",
+      "name": "Study Room",
+      "asset": "photo-a96c3479-6184-4594-af4a-a5e30d113d85.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -2.1821299329255908,
+      "pitch": -7.514284519658604,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
+          "pitch": -54.85190340517165,
+          "yaw": -151.67902365803627,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115921_S.jpg",
+      "roomKind": "Study Room",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-c7a110d7-34f6-4df5-a46d-40b403a4d3fd",
+      "name": "Bedroom 1",
+      "asset": "photo-547867a1-4532-4148-87dd-73b9a65451f3.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": 52.592399146249704,
+      "pitch": -15.186458983289363,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
+          "pitch": -31.745771709588833,
+          "yaw": 165.86902807869023,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115745_S.jpg",
+      "roomKind": "Bedroom",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-cd1a9b88-a6c1-4097-bcda-7e2228bc902c",
+      "name": "Bathroom 2",
+      "asset": "photo-9bbd09a7-3440-497e-883a-85cce492c550.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": 11.600401850708295,
+      "pitch": -7.590237761623062,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
+          "pitch": -50.2677244187125,
+          "yaw": 178.86916818954046,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115543_S.jpg",
+      "roomKind": "Bathroom",
+      "nameOrigin": "suggested",
+      "nameSuggestion": {
+        "source": "photo",
+        "review": true,
+        "uncertain": false,
+        "alternatives": [
+          "Study Room",
+          "Bedroom",
+          "Storeroom"
+        ]
+      }
+    },
+    {
+      "id": "s-de1d966d-af80-43ab-b666-c20d554fd027",
+      "name": "Master Bedroom",
+      "asset": "photo-aeafc8ee-668b-4678-9194-817affd4e06a.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": 71.78718261101244,
+      "pitch": -6.372920825496778,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
+          "pitch": -64.59767615232757,
+          "yaw": -77.62975529359602,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-d5306645-9bf5-4bcb-b4a2-33ac6d0e142b",
+          "pitch": -39.556749083965336,
+          "yaw": 20.772116738915088,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-e02c1fe9-9b34-4150-9027-82bf7d59c52a",
+          "pitch": -44.905173007253566,
+          "yaw": -168.26964789027068,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-954af54d-81a2-4fd3-a949-ca77c346f790",
+          "pitch": -26.126378422155202,
+          "yaw": 118.26500843922622,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115125_S.jpg",
+      "roomKind": "Master Bedroom",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-d5306645-9bf5-4bcb-b4a2-33ac6d0e142b",
+      "name": "Master Bedroom 2",
+      "asset": "photo-96da7e19-31d6-4982-98d0-7feb3c40d3c4.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -20.89755330743435,
+      "pitch": -1.658709098318492,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-de1d966d-af80-43ab-b666-c20d554fd027",
+          "pitch": -44.680250371065384,
+          "yaw": 74.92838352364606,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-e02c1fe9-9b34-4150-9027-82bf7d59c52a",
+          "pitch": -24.281165469820795,
+          "yaw": 70.66697005104322,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-954af54d-81a2-4fd3-a949-ca77c346f790",
+          "pitch": -24.572307148687422,
+          "yaw": 26.732973308426608,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115307_S.jpg",
+      "roomKind": "Master Bedroom",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-e02c1fe9-9b34-4150-9027-82bf7d59c52a",
+      "name": "Master Bathroom",
+      "asset": "photo-ee83ce6a-b775-4326-a1eb-98befe838a51.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": -62.309394657547955,
+      "pitch": -2.6142440295630935,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-de1d966d-af80-43ab-b666-c20d554fd027",
+          "pitch": -50.2075511306553,
+          "yaw": 169.00422430597962,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_115426_S.jpg",
+      "roomKind": "Master Bathroom",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    },
+    {
+      "id": "s-954af54d-81a2-4fd3-a949-ca77c346f790",
+      "name": "Balcony",
+      "asset": "photo-a389aca2-332c-424c-97c0-aa7e8f606c0a.jpg",
+      "width": 8000,
+      "height": 4000,
+      "yaw": 18.129311234569172,
+      "pitch": -14.736924342116811,
+      "hfov": 119.99999999999999,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-de1d966d-af80-43ab-b666-c20d554fd027",
+          "pitch": -41.74748341703429,
+          "yaw": 157.50572789500006,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ],
+      "originalFilename": "IMG_20261226_121420_S.jpg",
+      "roomKind": "Balcony",
+      "nameOrigin": "manual",
+      "nameSuggestion": null
+    }
+  ],
+  "fade": 700,
+  "radius": 60,
+  "showMarkers": true,
+  "showLogo": true,
+  "wideViewDefaults": 1,
+  "volume": 0.25,
+  "logo": null,
+  "music": null,
+  "musicEnabled": true,
+  "publishRevision": "6699779b-9977-40e5-a782-ea79faabc888",
+  "publishedAt": "2026-12-29T08:23:13.929Z"
+}

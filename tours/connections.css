@@ -1,4 +1,6 @@
 /* The icon is separate from Pannellum's positioning transform. */
+.tour-ready .pnlm-load-box,.tour-ready .pnlm-load-button{display:none!important}
+#toast{pointer-events:none}
 .doorway{width:var(--marker-size,40px);height:var(--marker-size,40px);border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
 .doorway:hover{background:none}
 .doorway-face{width:100%;height:100%;border:2px solid #fff;border-radius:50%;background:#193e36d9;box-shadow:0 3px 14px #0005;display:grid;place-items:center;pointer-events:none;transform-origin:50% 50%}

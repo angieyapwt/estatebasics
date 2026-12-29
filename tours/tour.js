@@ -1,6 +1,6 @@
-import {validateProperty,assetKeys,cleanRoomLabel} from './core.js?v=20261229-music';
-import {TourViewer} from './viewer.js?v=20261229-music';
-import {setupTourAudio} from './tour-audio.js?v=20261229-music';
+import {validateProperty,assetKeys,cleanRoomLabel} from './core.js?v=20261229-smooth';
+import {TourViewer} from './viewer.js?v=20261229-smooth';
+import {setupTourAudio} from './tour-audio.js?v=20261229-smooth';
 const $=id=>document.getElementById(id);let tour,stopAudio=()=>{},urls=[],toastTimer;
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
 function error(message){$('tour-error').hidden=false;$('tour-error').replaceChildren();const h=document.createElement('h2');h.textContent='This tour could not open.';const p=document.createElement('p');p.textContent=String(message);$('tour-error').append(h,p);$('title').textContent='Estate Basics';}

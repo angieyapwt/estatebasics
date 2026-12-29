@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "id": "t-6145c8e7-4781-4f40-825c-58fe0a04da58",
+  "title": "Lake Grande",
+  "updatedAt": 1798527285375,
+  "firstScene": "s-ab54c1ae-5655-4d05-ac4d-89bf718f5f0a",
+  "scenes": [
+    {
+      "id": "s-ab54c1ae-5655-4d05-ac4d-89bf718f5f0a",
+      "name": "IMG_20261226_120819_S",
+      "asset": "photo-7f941b1a-e728-4d6b-95fd-4016695c3834.jpg",
+      "width": 4096,
+      "height": 2048,
+      "yaw": -4.634813361064744,
+      "pitch": -5.247304649250001,
+      "hfov": 120,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-7b9251c0-5647-462d-8e25-efefafc67bcb",
+          "pitch": -33.931140734706325,
+          "yaw": -28.879926932410626,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-4214a861-2331-425f-a220-d08918500b45",
+          "pitch": -20.603191121520858,
+          "yaw": -18.226984584022944,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "s-7b9251c0-5647-462d-8e25-efefafc67bcb",
+      "name": "IMG_20261226_120414_S",
+      "asset": "photo-3b03944c-a0ca-44cd-94ce-2e516327f775.jpg",
+      "width": 4096,
+      "height": 2048,
+      "yaw": -16.122754713067934,
+      "pitch": -15.893694248219964,
+      "hfov": 120,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-ab54c1ae-5655-4d05-ac4d-89bf718f5f0a",
+          "pitch": -34.394441797379685,
+          "yaw": -170.5495613895855,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-4214a861-2331-425f-a220-d08918500b45",
+          "pitch": -37.21472952850002,
+          "yaw": 60.64144128010116,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "s-4214a861-2331-425f-a220-d08918500b45",
+      "name": "IMG_20261226_120052_S",
+      "asset": "photo-7a29d971-65d9-4bd3-82bd-90ecafb24620.jpg",
+      "width": 4096,
+      "height": 2048,
+      "yaw": -133.4737659903975,
+      "pitch": -13.009263802687926,
+      "hfov": 120,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-ab54c1ae-5655-4d05-ac4d-89bf718f5f0a",
+          "pitch": -24.810134127466103,
+          "yaw": 23.973159965834043,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        },
+        {
+          "target": "s-2db25af5-fb44-448c-b729-ea6dacbbbff2",
+          "pitch": -36.566385540155466,
+          "yaw": -51.734700196500626,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "s-2db25af5-fb44-448c-b729-ea6dacbbbff2",
+      "name": "IMG_20261226_120230_S",
+      "asset": "photo-cf12a6c5-1276-4723-8331-d15b63a873ed.jpg",
+      "width": 4096,
+      "height": 2048,
+      "yaw": 69.27884345317761,
+      "pitch": -18.36714778218218,
+      "hfov": 120,
+      "brightness": 100,
+      "contrast": 100,
+      "roll": 0,
+      "horizonPitch": 0,
+      "links": [
+        {
+          "target": "s-4214a861-2331-425f-a220-d08918500b45",
+          "pitch": -58.64767709025737,
+          "yaw": 99.15088621954146,
+          "icon": "ring",
+          "surface": "floor",
+          "size": 40,
+          "rotation": 0,
+          "transparent": true
+        }
+      ]
+    }
+  ],
+  "fade": 700,
+  "radius": 60,
+  "showMarkers": true,
+  "volume": 0.25,
+  "logo": null,
+  "music": null,
+  "publishRevision": "df47f699-0e20-4f28-bb47-eedaa2660073",
+  "publishedAt": "2026-12-29T06:54:54.846Z"
+}

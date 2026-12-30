@@ -2,7 +2,7 @@
   "version": 1,
   "id": "t-af0aa3fc-a75e-4421-a733-e13000de985b",
   "title": "Lake Grande",
-  "updatedAt": 1798532546751,
+  "updatedAt": 1798632416513,
   "firstScene": "s-6c14c99a-8dfd-4af1-b06b-15f3c16e035b",
   "scenes": [
     {
@@ -31,8 +31,8 @@
         },
         {
           "target": "s-e1f6c679-2032-4323-b776-8624f395ba39",
-          "pitch": -22.627566077651192,
-          "yaw": -19.169588057677856,
+          "pitch": -22.542327700680882,
+          "yaw": -17.294980913593008,
           "icon": "ring",
           "surface": "floor",
           "size": 40,
@@ -48,14 +48,14 @@
     {
       "id": "s-1c2e82b8-cea7-4af8-adf4-10252d9dcb74",
       "name": "Kitchen",
-      "asset": "photo-668fe5b1-53df-46b7-910e-6c76ac5b9a3e.jpg",
+      "asset": "photo-3b266f33-64b2-47c9-85a0-dcd94c1ba7bb.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": -6.658971356139318,
       "pitch": -0.47419841653116146,
       "hfov": 119.99999999999999,
-      "brightness": 100,
-      "contrast": 100,
+      "brightness": 109,
+      "contrast": 111,
       "roll": 0,
       "horizonPitch": 0,
       "links": [
@@ -93,12 +93,14 @@
       "originalFilename": "IMG_20261226_120414_S.jpg",
       "roomKind": "Kitchen",
       "nameOrigin": "manual",
-      "nameSuggestion": null
+      "nameSuggestion": null,
+      "hue": -3,
+      "saturation": 119
     },
     {
       "id": "s-e1f6c679-2032-4323-b776-8624f395ba39",
       "name": "Living Room",
-      "asset": "photo-f483088c-105b-4392-a235-dab44b465ecc.jpg",
+      "asset": "photo-0321ec90-9d8c-4af9-9743-959e55b0caf8.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": -132.8185461661243,
@@ -188,14 +190,14 @@
     {
       "id": "s-89e59a8b-0fc2-45c4-9da8-2f2ae0ef5cbd",
       "name": "Balcony",
-      "asset": "photo-a2fb4467-c244-46d7-8923-f3b15d1d219e.jpg",
+      "asset": "photo-51277555-f42e-4429-b469-10600ed8eb3b.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": -52.565684316494355,
       "pitch": -3.1855346374913727,
       "hfov": 119.99999999999999,
-      "brightness": 100,
-      "contrast": 100,
+      "brightness": 131,
+      "contrast": 105,
       "roll": 0,
       "horizonPitch": 0,
       "links": [
@@ -242,12 +244,14 @@
           "Loft",
           "Study Room"
         ]
-      }
+      },
+      "saturation": 143,
+      "hue": -14
     },
     {
       "id": "s-b45d938b-8651-4b42-8a0a-0a50db662317",
       "name": "Corridor 2",
-      "asset": "photo-7dfa8191-fb30-4fb4-ab04-9fd0bc8cbab1.jpg",
+      "asset": "photo-0702a086-22d9-497e-82be-c4fd678c0d33.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": 177.61829008006146,
@@ -377,7 +381,7 @@
     {
       "id": "s-cd1a9b88-a6c1-4097-bcda-7e2228bc902c",
       "name": "Bathroom 2",
-      "asset": "photo-9bbd09a7-3440-497e-883a-85cce492c550.jpg",
+      "asset": "photo-25648513-3805-40f0-9ac5-90ab18fe544c.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": 11.600401850708295,
@@ -416,7 +420,7 @@
     {
       "id": "s-de1d966d-af80-43ab-b666-c20d554fd027",
       "name": "Master Bedroom",
-      "asset": "photo-aeafc8ee-668b-4678-9194-817affd4e06a.jpg",
+      "asset": "photo-1df31096-5fb9-4b32-b290-334831311f03.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": 71.78718261101244,
@@ -526,7 +530,7 @@
     {
       "id": "s-e02c1fe9-9b34-4150-9027-82bf7d59c52a",
       "name": "Master Bathroom",
-      "asset": "photo-ee83ce6a-b775-4326-a1eb-98befe838a51.jpg",
+      "asset": "photo-41640e62-9a6f-4e6e-8d69-e67f62847dc9.jpg",
       "width": 8000,
       "height": 4000,
       "yaw": -62.309394657547955,
@@ -561,9 +565,9 @@
       "height": 4000,
       "yaw": 18.129311234569172,
       "pitch": -14.736924342116811,
-      "hfov": 119.99999999999999,
-      "brightness": 100,
-      "contrast": 100,
+      "hfov": 120,
+      "brightness": 113,
+      "contrast": 103,
       "roll": 0,
       "horizonPitch": 0,
       "links": [
@@ -581,7 +585,9 @@
       "originalFilename": "IMG_20261226_121420_S.jpg",
       "roomKind": "Balcony",
       "nameOrigin": "manual",
-      "nameSuggestion": null
+      "nameSuggestion": null,
+      "saturation": 149,
+      "hue": 0
     }
   ],
   "fade": 700,
@@ -593,6 +599,6 @@
   "logo": null,
   "music": null,
   "musicEnabled": true,
-  "publishRevision": "6699779b-9977-40e5-a782-ea79faabc888",
-  "publishedAt": "2026-12-29T08:23:13.929Z"
+  "publishRevision": "c154450f-ec86-4b61-8f81-62eb1ed5d053",
+  "publishedAt": "2026-12-30T12:07:38.424Z"
 }

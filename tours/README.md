@@ -9,3 +9,5 @@ No paid service, account database, tracking or public publishing credential is i
 Tours use the owner's supplied background track by default unless that property disables music. Visitors can play, mute and unmute it; browser autoplay rules may require a first tap. Doorway markers show only icons, with accessible destination names. Saved GitHub and Bitly connections belong only to the private Windows editor and are not included here.
 
 Room transitions retain the previous photo until the destination loads, then apply the selected crossfade. The loading panel is limited to the first photo; errors remain visible.
+
+The viewer supports per-photo brightness, contrast, saturation and colour/hue. Object edits are baked into the active panorama by the private editor. Private restore copies and their references are omitted from public exports.

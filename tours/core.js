@@ -20,11 +20,16 @@ export function pickLink(links, point, tolerance=60) {
   if (point.pitch > 65) return null;
   return links.map(link=>({link,distance:angularDistance(link,point)})).filter(x=>x.distance<=tolerance).sort((a,b)=>a.distance-b.distance)[0]?.link || null;
 }
+export const COLOUR_KEYS=['brightness','contrast','saturation','hue'];
+export function colourSettings(scene){return{brightness:scene.brightness??100,contrast:scene.contrast??100,saturation:scene.saturation??100,hue:scene.hue??0};}
+export function photoFilter(scene){const s=colourSettings(scene);return s.brightness===100&&s.contrast===100&&s.saturation===100&&s.hue===0?'none':`brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturation}%) hue-rotate(${s.hue}deg)`;}
+export function backupAssetKeys(p){return [...new Set([...assetKeys(p),...p.scenes.map(s=>s.originalAsset).filter(Boolean)])];}
+export function publicProperty(p){const copy=structuredClone(p);delete copy.publication;for(const scene of copy.scenes)delete scene.originalAsset;return copy;}
 export function newProperty(title) {
   return {version:SCHEMA,id:uid('t-'),title,updatedAt:Date.now(),firstScene:null,scenes:[],fade:700,radius:60,showMarkers:true,showLogo:true,wideViewDefaults:1,volume:0.25,logo:null,music:null,musicEnabled:true};
 }
 export function newScene(name,asset,width,height) {
-  return {id:uid('s-'),name,asset,width,height,yaw:0,pitch:0,hfov:120,brightness:100,contrast:100,roll:0,horizonPitch:0,links:[]};
+  return {id:uid('s-'),name,asset,width,height,yaw:0,pitch:0,hfov:120,brightness:100,contrast:100,saturation:100,hue:0,roll:0,horizonPitch:0,links:[]};
 }
 export function assetKeys(p) { return [...new Set([...p.scenes.map(s=>s.asset),p.logo,p.music].filter(Boolean))]; }
 export const validAsset = s => typeof s==='string' && /^[a-zA-Z0-9-]+\.(jpg|png|webp|mp3|ogg|wav|m4a|svg)$/.test(s);
@@ -38,6 +43,7 @@ export function validateProperty(p) {
   if(ids.size!==p.scenes.length || (p.scenes.length && !ids.has(p.firstScene))) throw Error('Invalid tour entrance or duplicate photo IDs.');
   for(const s of p.scenes) {
     if(!/^s-[a-zA-Z0-9-]{1,75}$/.test(s.id)||typeof s.name!=='string'||s.name.length>100||!validAsset(s.asset)||!num(s.yaw,-360,360)||!num(s.pitch,-90,90)||!num(s.hfov,30,120)||!num(s.brightness,60,150)||!num(s.contrast,60,150)||!num(s.roll,-45,45)||!num(s.horizonPitch,-45,45)||!Array.isArray(s.links)||s.links.length>250) throw Error('Invalid photo settings.');
+    if((s.saturation!==undefined&&!num(s.saturation,0,200))||(s.hue!==undefined&&!num(s.hue,-180,180))||(s.originalAsset!==undefined&&!validAsset(s.originalAsset)))throw Error('Invalid colour or original-photo settings.');
     for(const l of s.links) {
       if(!ids.has(l.target)||l.target===s.id||!num(l.yaw,-360,360)||!num(l.pitch,-90,90)) throw Error('A connection points to a missing photo.');
       if((l.icon!==undefined&&!Object.hasOwn(CONNECTION_ICONS,l.icon))||(l.surface!==undefined&&!['wall','floor'].includes(l.surface))||(l.size!==undefined&&!num(l.size,24,72))||(l.rotation!==undefined&&!num(l.rotation,-180,180))||(l.transparent!==undefined&&typeof l.transparent!=='boolean'))throw Error('Invalid connection appearance.');

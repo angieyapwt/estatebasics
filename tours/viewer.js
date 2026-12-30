@@ -1,4 +1,4 @@
-import {pickLink,connectionStyle,CONNECTION_ICONS,clamp,wrap} from './core.js?v=20261229-smooth';
+import {pickLink,connectionStyle,CONNECTION_ICONS,clamp,wrap,photoFilter} from './core.js?v=20261229-colour';
 export class TourViewer {
   constructor(container,property,assetUrl,{scene,editing=false,onScene=()=>{},onPoint=()=>{},onMiss=()=>{},onError=()=>{},onConnectionSelect=()=>{},onConnectionMove=()=>{}}={}) {
     if(typeof container==='string')container=document.getElementById(container);
@@ -7,7 +7,7 @@ export class TourViewer {
     this.abort=new AbortController();const scenes={};for(const s of property.scenes)scenes[s.id]=this.config(s);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.viewer=pannellum.viewer(container,{default:{firstScene:this.scene,autoLoad:true,showControls:false,showFullscreenCtrl:false,showZoomCtrl:false,sceneFadeDuration:reduced?1:Math.max(1,property.fade),escapeHTML:true,mouseZoom:true,keyboardZoom:true,friction:0.2},scenes});
-    this.viewer.on('scenechange',id=>{const previous=this.current();if(previous)this.container.querySelectorAll('.pnlm-fade-img').forEach(n=>n.style.filter=`brightness(${previous.brightness}%) contrast(${previous.contrast}%)`);this.scene=id;this.selection=null;this.loading=true;this.applyFilter();this.onScene(id);});
+    this.viewer.on('scenechange',id=>{const previous=this.current();if(previous)this.container.querySelectorAll('.pnlm-fade-img').forEach(n=>n.style.filter=photoFilter(previous));this.scene=id;this.selection=null;this.loading=true;this.applyFilter();this.onScene(id);});
     this.viewer.on('load',()=>{this.loading=false;this.container.classList.add('tour-ready');this.container.setAttribute('aria-busy','false');this.viewer.setHfovBounds([this.displayHfov(30),this.displayHfov(120)]);this.viewer.setHfov(this.displayHfov(this.current().hfov),false);this.applyFilter();this.preloadNext();});
     this.viewer.on('error',message=>{this.loading=false;this.container.setAttribute('aria-busy','false');onError(message);});
     this.resizeObserver=new ResizeObserver(()=>{const aspect=this.aspect();if(Math.abs(aspect-this.viewAspect)<.001)return;const hfov=this.canonicalHfov(this.viewer.getHfov());this.viewAspect=aspect;this.viewer.resize();this.viewer.setHfovBounds([this.displayHfov(30),this.displayHfov(120)]);this.viewer.setHfov(this.displayHfov(hfov),false);});this.resizeObserver.observe(container);
@@ -54,9 +54,9 @@ export class TourViewer {
   go(id){if(this.loading||this.placing||this.markerDrag||id===this.scene)return;const s=this.property.scenes.find(x=>x.id===id);if(s){this.loading=true;this.container.setAttribute('aria-busy','true');this.viewer.loadScene(id,s.pitch,s.yaw,this.displayHfov(s.hfov));}}
   reset(){this.setView(this.current(),400);}
   preloadNext(){const s=this.current(),index=this.property.scenes.indexOf(s),id=s.links[0]?.target||this.property.scenes[index+1]?.id,next=this.property.scenes.find(scene=>scene.id===id);if(!next||this.prefetch?.asset===next.asset)return;const image=new Image();image.decoding='async';image.fetchPriority='low';image.src=this.urls(next.asset);this.prefetch={asset:next.asset,image};}
-  applyFilter(){const s=this.current();if(!s)return;const filter=s.brightness===100&&s.contrast===100?'none':`brightness(${s.brightness}%) contrast(${s.contrast}%)`;this.container.querySelectorAll('.pnlm-render-container canvas').forEach(node=>{if(node.style.filter!==filter)node.style.filter=filter;});}
+  applyFilter(){const s=this.current();if(!s)return;const filter=photoFilter(s);this.container.querySelectorAll('.pnlm-render-container canvas').forEach(node=>{if(node.style.filter!==filter)node.style.filter=filter;});}
   getView(){return {yaw:this.viewer.getYaw(),pitch:this.viewer.getPitch(),hfov:this.canonicalHfov(this.viewer.getHfov())};}
   adjust(){const s=this.current();this.viewer.setHorizonRoll(s.roll);this.viewer.setHorizonPitch(s.horizonPitch);this.applyFilter();}
   fullscreen(){this.viewer.toggleFullscreen();}
-  destroy(){this.finishDrag(false);this.prefetch=null;this.resizeObserver.disconnect();this.abort.abort();this.viewer.destroy();}
+  destroy(){this.finishDrag(false);this.prefetch=null;this.resizeObserver.disconnect();this.abort.abort();this.viewer.destroy();this.container.classList.remove('tour-ready');this.container.removeAttribute('aria-busy');}
 }
